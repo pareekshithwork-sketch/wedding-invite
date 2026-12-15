@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://pareekshithwork-sketch.github.io/wedding-invite/thumb.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFF8EA">
 <link rel="preload" as="image" href="frame.webp" type="image/webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,500&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap">
@@ -668,6 +669,38 @@ body.hi .lvc{font-size:13.5px}
 .gnw::before,.gnh::before{display:none!important}
 .skw .sun,.smg::before,.dpn.done::after{display:none!important}
 .fm{box-shadow:none}
+
+/* fluid cover: everything on the first page scales with the screen (width and height) */
+#gate{--k:min(calc(100vw/390),calc(100svh/740),1.25px)}
+@supports not (height:100svh){#gate{--k:min(calc(100vw/390),calc(100vh/740),1.25px)}}
+#gate .gc{padding:calc(92*var(--k)) calc(20*var(--k)) calc(160*var(--k))!important}
+#gate .gnp{height:calc(98*var(--k))!important}
+#gate .gnw{margin-bottom:calc(6*var(--k))}
+#gate .gnw::before{width:calc(170*var(--k));height:calc(170*var(--k));margin:calc(-85*var(--k)) 0 0 calc(-85*var(--k))}
+#gate .g1{font-size:calc(13*var(--k))}
+#gate .g2{font-size:calc(13*var(--k));margin-top:calc(14*var(--k));padding:calc(4*var(--k)) calc(14*var(--k));white-space:nowrap}
+#gate .g3{font-size:calc(46*var(--k));margin-top:calc(8*var(--k))}
+#gate .g3 small{font-size:calc(24*var(--k))}
+#gate .sw,#gate #seal{width:calc(88*var(--k));height:calc(88*var(--k))}
+#gate .sw{margin-top:calc(22*var(--k))}
+#gate #seal{font-size:calc(38*var(--k))}
+#gate .g5{font-size:calc(19*var(--k));margin-top:calc(22*var(--k));padding:calc(8*var(--k)) calc(20*var(--k));white-space:nowrap}
+#gate .g6{font-size:calc(14*var(--k));margin-top:calc(6*var(--k))}
+body.hi #gate .g2{font-size:calc(17*var(--k));padding:calc(2*var(--k)) calc(14*var(--k))}
+body.hi #gate .g3{font-size:calc(34*var(--k))}
+body.hi #gate .g3 small{font-size:calc(17*var(--k))}
+body.hi #gate .g5{font-size:calc(17*var(--k));padding:calc(8*var(--k)) calc(18*var(--k))}
+#gate .ge{display:block;width:calc(150*var(--k));bottom:calc(16*var(--k))}
+#gate .gd.l .ge{right:calc(6*var(--k))}#gate .gd.r .ge{left:calc(6*var(--k))}
+#gate .gd::before{top:calc(56*var(--k));bottom:calc(20*var(--k))}
+body.hi #gate .g1{font-size:calc(16*var(--k))}
+/* first lines after opening: shrink on narrow screens so each line stays on one row */
+.hero .il{font-size:min(calc((100vw - 70px)/17.5),22px)}
+.hero .il.il2{font-size:max(12.5px,min(calc((100vw - 70px)/23),16px))}
+body.hi .hero .il{font-size:max(15px,min(calc((100vw - 70px)/14),26px))}
+body.hi .hero .il.il2{font-size:max(13px,min(calc((100vw - 70px)/18),18px))}
+@media (max-height:780px){.hero .il{font-size:min(calc((100vw - 70px)/17.5),19px)}.hero .il.il2{font-size:max(12.5px,min(calc((100vw - 70px)/23),14px))}body.hi .hero .il{font-size:max(15px,min(calc((100vw - 70px)/14),22px))}body.hi .hero .il.il2{font-size:max(13px,min(calc((100vw - 70px)/18),16px))}}
+#gate .gd::after{top:calc(62*var(--k));bottom:calc(26*var(--k))}
 </style>
 </head>
 <body class="lock">
