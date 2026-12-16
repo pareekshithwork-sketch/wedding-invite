@@ -756,6 +756,80 @@ body.hi .mcal .mcc{font-family:'Noto Serif Devanagari',serif;font-style:normal;f
 body.hi .evc{font-family:'Noto Serif Devanagari',serif;font-size:13.5px}
 .evc::before{content:"＋ "}
 @media (prefers-reduced-motion:reduce){.scr .pch{transition:none}.scr.in .pch{max-height:640px}.scr .iv{transition:none;opacity:1}.mcal .mhrt path{animation:none!important;stroke-dashoffset:0}}
+/* ===== v34 motion layer ===== */
+/* --- cinematic gate: seam flash -> 3D door swing -> garland curtain parts -> scene fades up --- */
+#gate{perspective:none}
+#gate .gd{transition:transform 1.5s cubic-bezier(.6,0,.2,1);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#gate .gd.l{transform-origin:0 50%}#gate .gd.r{transform-origin:100% 50%}
+#gate.open .gd{transition-delay:.2s}
+#gate.open .gd.l{transform:perspective(1300px) rotateY(-104deg) translateX(-3%)}
+#gate.open .gd.r{transform:perspective(1300px) rotateY(104deg) translateX(3%)}
+#gate .gbk{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 28%,#7a1a35 0,#4a0e22 55%,#2c0613 100%);transition:opacity .4s ease}
+#gate.open .gbk{opacity:0;transition:opacity 1.5s ease 1.7s}
+#gate .gcur{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#gate .grail{position:absolute;left:0;right:0;top:0;height:11px;z-index:2;background:linear-gradient(180deg,#F7D774,#C8962E 45%,#8a5d12);box-shadow:0 3px 8px rgba(0,0,0,.45);transition:opacity .4s ease}
+#gate.open .grail{opacity:0;transition:opacity 1s ease 2.2s}
+#gate .gst{position:absolute;top:11px;width:17px;height:calc(var(--f,.9)*100%);transition:transform 1s cubic-bezier(.5,0,.3,1);will-change:transform}
+#gate.open .gst{transform:translate3d(var(--tx,0),0,0);transition:transform 1.7s cubic-bezier(.55,0,.15,1) var(--dl,1.1s)}
+#gate .gst i{display:block;position:relative;width:100%;height:100%;transform-origin:50% 0;animation:gsway 3.2s ease-in-out var(--sd,0s) infinite alternate;
+  background:radial-gradient(circle at 38% 32%,rgba(255,248,210,.95) 0 1.5px,transparent 2.3px) 50% 0/17px 17px repeat-y,
+  radial-gradient(circle,var(--c1) 0 6.2px,var(--c2) 6.7px 7.8px,transparent 8.2px) 50% 0/17px 17px repeat-y,
+  linear-gradient(#a8741f,#a8741f) 50% 0/1.5px 100% no-repeat}
+#gate .gst i::after{content:"";position:absolute;left:50%;bottom:-15px;width:9px;height:17px;margin-left:-4.5px;border-radius:2px 2px 50% 50%;background:linear-gradient(180deg,#F7D774,#B8862B)}
+#gate:not(.open) .gst i{animation-play-state:paused}
+@keyframes gsway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+#gate .gglow{position:absolute;left:50%;top:44%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.75) 0,rgba(255,200,90,.25) 18%,transparent 42%);opacity:0;pointer-events:none}
+#gate.open .gglow{animation:gglow 2.4s ease-out .1s both}
+@keyframes gglow{0%{opacity:0;transform:scale(.2)}35%{opacity:.95}100%{opacity:0;transform:scale(1)}}
+#gate .gseam{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:linear-gradient(180deg,transparent,#FFE7A8 15%,#fff6d0 50%,#FFE7A8 85%,transparent);opacity:0;pointer-events:none}
+#gate.open .gseam{animation:gseam 1s ease-out both}
+@keyframes gseam{0%{opacity:0;transform:scaleY(.05)}25%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1) scaleX(40)}}
+#gate.open #seal{animation:sealgo .7s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes sealgo{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(.2);opacity:0}}
+/* hero: names arrive letter by letter */
+.hn .lt{display:inline-block;opacity:0;transform:translateY(16px) scale(.88);filter:blur(5px)}
+body.go .hn .lt{animation:ltin .9s cubic-bezier(.2,1,.3,1) calc(var(--d,.8s) + var(--i,0)*.06s) both}
+@keyframes ltin{to{opacity:1;transform:none;filter:blur(0)}}
+.hn:has(.lt){white-space:nowrap}
+/* hero: scroll cue + ambient petals */
+.hint{display:none}
+.cue{margin-top:20px;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1px solid var(--gold);background:rgba(255,248,234,.92);color:var(--bur);font:600 13.5px 'Lora',serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 14px rgba(62,9,24,.18);-webkit-tap-highlight-color:transparent}
+body.hi .cue{font-family:'Noto Serif Devanagari',serif;font-size:15px}
+.cue svg{width:16px;height:16px;animation:bob 1.6s ease-in-out infinite}
+.hpc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.ish,.itr,.il2{text-wrap:balance}.ish{font-size:clamp(12px,3.5vw,14.5px)}
+/* invitation scroll: rods start together at the centre and part, the paper unrolls between them */
+.scr{--u:1}
+.scr .rod{position:absolute;left:-7px;right:-7px;margin:0;z-index:3;top:calc(50% - 7.5px - var(--u)*(50% - 7.5px))}
+.scr .rod:last-child{top:calc(50% - 7.5px + var(--u)*(50% - 7.5px))}
+.scr .pch,.scr.in .pch{position:absolute;left:6px;right:6px;top:0;bottom:0;max-height:none;margin:0;transition:none;clip-path:inset(calc(50% - var(--u)*(50% - 15px)) 0)}
+.scr .iv{padding:41px 22px 43px}
+.scr{min-height:240px}
+/* event shutters: each card waits behind a patterned door that rolls up */
+.shw{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none;border-radius:8px}
+.shut{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform 1.5s cubic-bezier(.7,0,.2,1) .45s;
+  background:radial-gradient(circle at 50% 50%,rgba(255,226,140,.9) 0 2.2px,transparent 2.8px) 0 0/24px 24px,repeating-linear-gradient(180deg,rgba(0,0,0,.2) 0 2px,transparent 2px 15px),linear-gradient(180deg,rgba(255,255,255,.1),transparent 35%,rgba(0,0,0,.25)),var(--c,#7A1230)}
+.shut::before{content:"";position:absolute;left:10px;right:10px;top:10px;bottom:26px;border:1.5px solid rgba(247,215,116,.8);border-radius:999px 999px 8px 8px}
+.shut b{position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(180deg,#F7D774,#C8962E 50%,#8a5d12);box-shadow:0 -3px 8px rgba(0,0,0,.35)}
+.shut u{position:relative;text-decoration:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:1.5px solid #F7D774;color:#FFE7A8;font-size:22px;background:rgba(0,0,0,.22)}
+.shut s{position:relative;text-decoration:none;padding:0 22px;text-align:center;color:#FFE7A8;font:italic 700 26px/1.15 'Cormorant Garamond',serif;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+body.hi .shut s{font:700 21px/1.4 'Noto Serif Devanagari',serif;font-style:normal}
+.shw.up .shut{transform:translateY(-101%)}
+.ev.sdn>.tm,.ev.sdn>.ico,.ev.sdn>h4,.ev.sdn>.acc,.ev.sdn>em,.ev.sdn>p,.ev.sdn>.evc,.ev.sdn>.more{animation:shr .9s cubic-bezier(.2,1,.3,1) both}
+.ev.sdn>.ico{animation-delay:.35s}.ev.sdn>h4{animation-delay:.5s}.ev.sdn>.acc,.ev.sdn>em{animation-delay:.62s}.ev.sdn>p{animation-delay:.75s}.ev.sdn>.evc,.ev.sdn>.more{animation-delay:.9s}
+@keyframes shr{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* calendar: wax seal drops, heart beats, tiny hearts float */
+.mcal{position:relative}
+#leaf.done ~ .mcal{padding-top:62px}
+.mcal .msl{position:absolute;left:50%;top:12px;width:38px;height:38px;margin-left:-19px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d6335f,#8e1235 65%,#5e0a22);color:#FFE7A8;font-size:15px;box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,220,150,.45);opacity:0}
+#leaf.done ~ .mcal .msl{animation:msld .9s .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes msld{0%{opacity:0;transform:translateY(-70px) scale(1.9) rotate(-25deg)}55%{opacity:1}100%{opacity:1;transform:none}}
+#leaf.done ~ .mcal .mhrt{animation:hbeat 1.6s 2.6s ease-in-out infinite}
+@keyframes hbeat{0%,100%{transform:scale(1)}18%{transform:scale(1.14)}36%{transform:scale(1)}}
+.mcal .mcd.mc28::before{content:"♥";position:absolute;left:58%;top:18%;font-size:10px;color:#B3123F;opacity:0}
+#leaf.done ~ .mcal .mcd.mc28::before{animation:hfl 3s 2.8s ease-out infinite}
+@keyframes hfl{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.9}100%{opacity:0;transform:translate(10px,-34px) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){#gate *{transition-delay:0s!important}#gate.open .gglow,#gate.open .gseam,#gate.open #seal{animation:none!important}.hn .lt{opacity:1;transform:none;filter:none}#leaf.done ~ .mcal .msl{animation:none;opacity:1}#leaf.done ~ .mcal .mhrt,.mcal .mcd.mc28::before{animation:none}.shw{display:none}}
 </style>
 </head>
 <body class="lock">
@@ -1090,7 +1164,7 @@ function render(){
     h+='<div class="dbar"></div></section>'});
   $('#days').innerHTML=h;
   if(typeof leaf!=='undefined'&&leaf&&leaf._redraw)leaf._redraw();
-  renderV23();choreo();watch();if(opened)warm();window._fab&&window._fab();window._scRefresh&&setTimeout(window._scRefresh,300);
+  renderV23();choreo();watch();try{v34render()}catch(e){}if(opened)warm();window._fab&&window._fab();window._scRefresh&&setTimeout(window._scRefresh,300);
 }
 
 
@@ -1098,7 +1172,7 @@ function render(){
 function renderMcal(){var h=L==='hi',wd=h?['र','सो','मं','बु','गु','शु','श']:['S','M','T','W','T','F','S'],o='<div class="mch">'+(h?'शुभ विवाह':'Shubh Vivah')+'</div><div class="mcm">'+(h?'फरवरी 2027':'February 2027')+'</div><div class="mcg">';
   wd.forEach(function(x){o+='<div class="mcw">'+x+'</div>'});o+='<div></div>';
   for(var i=1;i<=28;i++){var c='mcd'+((i>=26&&i<=28)?' mce':'')+(i===28?' mc28':'');o+='<div class="'+c+'">'+(i===28?'<svg class="mhrt" viewBox="0 0 46 42" aria-hidden="true"><path d="M23 37 C6 25 3 15 8 9 C13 3 21 6 23 13 C25 6 33 3 38 9 C43 15 40 25 23 37 Z"/></svg>':'')+i+'</div>'}
-  o+='</div><div class="mcc">'+(h?'रविवार, 28 फरवरी 2027':'Sunday, 28 February 2027')+'</div>';$('#mcal').innerHTML=o}
+  o+='</div><div class="mcc">'+(h?'रविवार, 28 फरवरी 2027':'Sunday, 28 February 2027')+'</div>';$('#mcal').innerHTML='<i class="msl" aria-hidden="true">\u2726</i>'+o}
 /* Add to calendar for one event */
 function evCal(x,r){var dn=(x.dt.match(/\d+/)||['26'])[0],ds=('0'+dn).slice(-2),m=(r[3]||'').match(/(\d{1,2}):(\d{2})\s*([AP]M)/i),T0,T1,nm=(L==='hi'?'परीक्षित और विरांशी – ':'Pareekshith & Viranshi – ')+r[1],loc=x.v;
   if(m){var hh=+m[1]%12+(/p/i.test(m[3])?12:0),mm=m[2],e=hh*60+(+mm)+60,m2=(r[3]||'').match(/[–-]\s*(\d{1,2}):(\d{2})\s*([AP]M)/i);if(m2)e=(+m2[1]%12+(/p/i.test(m2[3])?12:0))*60+(+m2[2]);T0='2027-02-'+ds;var a='2027'+'02'+ds+'T'+('0'+hh).slice(-2)+mm+'00',b='2027'+'02'+ds+'T'+('0'+Math.min(23,Math.floor(e/60))).slice(-2)+('0'+(e%60)).slice(-2)+'00';return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(nm)+'&dates='+a+'/'+b+'&ctz=Asia%2FKolkata&details='+encodeURIComponent(BASE)+'&location='+encodeURIComponent(loc)}
@@ -1392,6 +1466,58 @@ var TM={'Add at least one name':'कम से कम एक नाम जोड
 function toast(m){if(L==='hi'&&TM[m])m=TM[m];var e=$('#toast');e.textContent=m;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2200)}
 function setL(l,save){L=l;render();try{var cc=$('#col');cc.classList.remove('lsw');void cc.offsetWidth;cc.classList.add('lsw')}catch(e){}if(save){try{localStorage.setItem('inv-l',l)}catch(e){}try{history.replaceState(null,'',mkHash(l,GS))}catch(e){}}}
 $('#b-en').onclick=function(){setL('en',1)};$('#b-hi').onclick=function(){setL('hi',1)};
+/* ===== v34 motion layer (JS) ===== */
+var _gT=[];
+function buildGate(){var g=document.getElementById('gate');if(!g)return;['gbk','gcur','gglow','gseam'].forEach(function(c){var o=g.querySelector('.'+c);if(o)o.remove()});
+  var first=g.querySelector('.gd'),mk=function(c){var d=document.createElement('div');d.className=c;d.setAttribute('aria-hidden','true');g.insertBefore(d,first);return d};
+  mk('gbk');var cur=mk('gcur');mk('gglow');mk('gseam');
+  var vw=Math.max(320,innerWidth),half=vw/2,n=Math.min(44,Math.ceil(half/16.5)),sp=half/n,
+      pal=[['#F5A623','#C77700'],['#EE7A1C','#A8480A'],['#E0457B','#9B1646'],['#FFD36B','#B8862B'],['#C2185B','#7A0F3D'],['#FFF2D0','#C9B27A']],h='<div class="grail"></div>';
+  for(var s=0;s<2;s++){for(var k=0;k<n;k++){
+    var x=s?vw-(k+.5)*sp-8.5:(k+.5)*sp-8.5, fin=s?vw-4-(n-1-k)*0+0:0, tx;
+    var m=(k%n);var edge=s?(vw-6-(n-1-k)*2.4-17):(6+(n-1-k)*2.4);
+    // k counts from the edge on both sides: strand k=0 is nearest the edge. Centre strands move first.
+    var xe=s?vw-(k+.5)*sp-8.5:(k+.5)*sp-8.5;var edgeX=s?(vw-6-k*2.4-17):(6+k*2.4);tx=Math.round(edgeX-xe);
+    var p=pal[(k*5+s*3)%6],f=(.86+((k*37+s*11)%14)/100).toFixed(2),dl=(1.05+(n-1-k)*.035).toFixed(2),sd=(-((k*13)%30)/10).toFixed(1);
+    h+='<div class="gst" style="left:'+xe.toFixed(1)+'px;--tx:'+tx+'px;--f:'+f+';--dl:'+dl+'s;--c1:'+p[0]+';--c2:'+p[1]+'"><i style="--sd:'+sd+'s"></i></div>'}}
+  cur.innerHTML=h}
+buildGate();var _rzT;addEventListener('resize',function(){clearTimeout(_rzT);_rzT=setTimeout(function(){if(!opened)buildGate()},250)});
+/* the cinematic opening */
+openGate=function(){if(opened)return;opened=true;var g=$('#gate');g.classList.remove('drag');g.classList.add('open');try{musicOn()}catch(e){}
+  _gT.push(setTimeout(function(){document.body.classList.add('go');try{petals()}catch(e){}try{ambStart()}catch(e){}},1750));
+  _gT.push(setTimeout(function(){try{petals()}catch(e){}},3300));
+  _gT.push(setTimeout(function(){document.body.classList.remove('lock');g.style.display='none';g.setAttribute('aria-hidden','true');warm();window._fab&&window._fab()},3700))};
+(function(){var r=$('#rep'),o=r.onclick;r.onclick=function(){_gT.forEach(clearTimeout);_gT=[];try{ambStop()}catch(e){}return o.apply(this,arguments)}})();
+$('#seal').onclick=openGate;
+/* hero: names arrive letter by letter (Latin only, Devanagari must not be split) */
+function heroLetters(){['hn1','hn2'].forEach(function(id){var e=document.getElementById(id);if(!e)return;if(L!=='en'){return}if(e.querySelector('.lt'))return;var t=e.textContent;if(!t.trim())return;e.setAttribute('aria-label',t);e.innerHTML=t.split('').map(function(c,i){return c===' '?' ':'<span class="lt" aria-hidden="true" style="--i:'+i+'">'+c+'</span>'}).join('')})}
+/* hero: scroll cue */
+function cueLabel(){var h=document.getElementById('s-hero');if(!h)return;var c=h.querySelector('.cue');if(!c){c=document.createElement('button');c.type='button';c.className='cue hi-in';c.style.setProperty('--d','1.9s');c.innerHTML='<span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';c.onclick=function(){var t=document.getElementById('s-dt');t&&t.scrollIntoView({behavior:'smooth',block:'start'})};h.appendChild(c)}c.firstChild.textContent=L==='hi'?'हमारा निमंत्रण':'Our invitation'}
+/* hero: ambient petals on a canvas */
+var _amb={on:false,raf:0,ps:[],c:null,t:0};
+function ambStart(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||_amb.on)return;var h=document.getElementById('s-hero');if(!h)return;var c=h.querySelector('.hpc');if(!c){c=document.createElement('canvas');c.className='hpc';c.setAttribute('aria-hidden','true');h.appendChild(c)}_amb.c=c;_amb.on=true;
+  var dpr=Math.min(2,devicePixelRatio||1),W=h.clientWidth,H=h.clientHeight;c.width=W*dpr;c.height=H*dpr;var x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  var cols=['#E0457B','#F5A623','#C2185B','#FFD36B','#FF8FAB','#EE7A1C'];_amb.ps=[];for(var i=0;i<24;i++)_amb.ps.push({x:Math.random()*W,y:-Math.random()*H,s:6+Math.random()*7,v:20+Math.random()*30,a:14+Math.random()*34,f:.6+Math.random()*1.2,p:Math.random()*6.28,r:Math.random()*6.28,w:(Math.random()-.5)*2.2,c:cols[i%6]});
+  var last=performance.now(),vis=true;if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(h)}
+  (function loop(now){if(!_amb.on)return;_amb.raf=requestAnimationFrame(loop);var dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||document.hidden)return;_amb.t+=dt;x.clearRect(0,0,W,H);
+    for(var i=0;i<_amb.ps.length;i++){var p=_amb.ps[i];p.y+=p.v*dt;p.r+=p.w*dt;var px=p.x+Math.sin(_amb.t*p.f+p.p)*p.a;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+      x.save();x.translate(px,p.y);x.rotate(p.r);x.scale(1,.55+.45*Math.abs(Math.cos(_amb.t*p.f+p.p)));x.globalAlpha=.85;x.fillStyle=p.c;x.beginPath();x.moveTo(0,-p.s);x.bezierCurveTo(p.s*.9,-p.s*.5,p.s*.7,p.s*.7,0,p.s);x.bezierCurveTo(-p.s*.7,p.s*.7,-p.s*.9,-p.s*.5,0,-p.s);x.fill();x.restore()}})(last)}
+function ambStop(){_amb.on=false;cancelAnimationFrame(_amb.raf);if(_amb.c){var x=_amb.c.getContext('2d');x.clearRect(0,0,_amb.c.width,_amb.c.height)}}
+/* invitation scroll: rods part from the centre, paper unrolls between them */
+function fitScr(){var s=document.getElementById('scr'),iv=document.getElementById('iv');if(!s||!iv)return;var h=iv.offsetHeight;if(h>20)s.style.height=h+'px'}
+(function(){var s=document.getElementById('scr');if(!s)return;var red=matchMedia('(prefers-reduced-motion:reduce)').matches;s.style.setProperty('--u',red?'1':'0');
+  function run(){if(s._ran)return;s._ran=1;if(red){s.style.setProperty('--u','1');return}var t0=performance.now(),D=2300;(function f(now){var p=Math.min(1,(now-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;s.style.setProperty('--u',e.toFixed(4));if(p<1)requestAnimationFrame(f)})(t0)}
+  if(s.classList.contains('in'))run();else new MutationObserver(function(){if(s.classList.contains('in')){run()}}).observe(s,{attributes:true,attributeFilter:['class']});
+  var iv=document.getElementById('iv');if(window.ResizeObserver&&iv)new ResizeObserver(fitScr).observe(iv);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitScr);addEventListener('load',fitScr);addEventListener('resize',fitScr)})();
+/* event shutters */
+var _seen={},_sio;
+function shutters(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(!_sio&&'IntersectionObserver' in window)_sio=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var ev=en.target,w=ev.querySelector(':scope>.shw');_sio.unobserve(ev);if(!w)return;_seen[ev.getAttribute('data-ev')]=1;w.classList.add('up');ev.classList.add('sdn');setTimeout(function(){w.remove()},2300)})},{threshold:.35});
+  $$('.ev').forEach(function(ev){var id=ev.getAttribute('data-ev');if(ev.querySelector(':scope>.shw'))return;if(_seen[id])return;var h=ev.querySelector('h4'),lb=h?h.textContent:'';var w=document.createElement('div');w.className='shw';w.setAttribute('aria-hidden','true');w.innerHTML='<div class="shut"><u>✦</u><s>'+lb.replace(/</g,'&lt;')+'</s><b></b></div>';ev.insertBefore(w,ev.firstChild);_sio&&_sio.observe(ev)})}
+/* calendar seal + floating hearts markup (hooked into renderMcal) */
+function v34render(){try{fitScr()}catch(e){}try{shutters()}catch(e){}try{heroLetters()}catch(e){}try{cueLabel()}catch(e){}}
+
+
 var ph=parseHash(),l0=window.__L||'en';if(ph.l)l0=ph.l;else{try{var sv=localStorage.getItem('inv-l');if(sv)l0=sv;else if(!window.__L&&/^hi/i.test(navigator.language||''))l0='hi'}catch(e){}}
 if(ph.g){GS=ph.g;G=nice(ph.g)}
 L=l0==='hi'?'hi':'en';
