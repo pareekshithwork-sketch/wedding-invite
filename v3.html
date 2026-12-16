@@ -964,6 +964,16 @@ body.hi #s-vil .vcp b{font:700 clamp(22px,5.4vw,34px)/1.4 'Noto Serif Devanagari
  #s-vil .vtor{max-width:900px}
 }
 @media (min-width:1500px){.sec>*{max-width:1180px}.tbar{width:520px}}
+
+/* v35b: calm headings (solid colour, one soft fade-up, no per-word masks) and no village scene */
+.wd{display:inline!important;overflow:visible!important;padding:0!important;margin:0!important}
+.wd>i{display:inline!important;transform:none!important;transition:none!important;opacity:1!important}
+.hd,.eT,.cn,.byav,.ev h4{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;will-change:auto}
+.hd,.hd .wd,.hd .wd>i{color:#8A6212!important;-webkit-text-fill-color:#8A6212!important}
+.dark .hd,.dark .hd .wd,.dark .hd .wd>i,.eT,.eT .wd,.eT .wd>i,.cn,.cn .wd,.cn .wd>i,.byav{color:#F4D98A!important;-webkit-text-fill-color:#F4D98A!important}
+.rv.hd,.rv.eT,.rv.cn{opacity:0;transform:translate3d(0,16px,0);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.hd.in,.rv.eT.in,.rv.cn.in{opacity:1;transform:none}
+#s-vil,.tbar button[data-t="s-vil"]{display:none!important}
 </style>
 </head>
 <body class="lock">
@@ -1770,14 +1780,14 @@ var VIL,vsc,P=0,vw=0,vh=0,rafV=0;
 var CAP={en:['Padharo Mhare Des','Where every doorway is a welcome','Dhol, ghoomar and a hundred marigolds','Pindwara, Dist. Sirohi, is waiting for you'],hi:['पधारो म्हारे देस','जहाँ हर द्वार एक स्वागत है','ढोल, घूमर और सैकड़ों गेंदे','पिंडवाड़ा, ज़िला सिरोही आपकी राह देख रहा है']};
 var HINT={en:'Scroll to walk through',hi:'नीचे सरकाइए'};
 function buildVillage(){
- if(document.getElementById('s-vil'))return;
+ return;
  var s=scene(),sec=document.createElement('section');sec.id='s-vil';sec.setAttribute('aria-label','Village');
  sec.innerHTML='<div class="vst"><div class="vsun"></div><svg class="vsc" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMinYMax meet" aria-hidden="true">'+s.far+s.hv+s.gr+s.ch+s.fg+'</svg><img class="vtor" src="toran.webp" alt="" width="701" height="376"><div class="vbar"></div><div class="vcp"><b></b></div><div class="vcp"><b></b></div><div class="vcp"><b></b></div><div class="vcp"><b></b></div><div class="vhint"></div></div>';
  var hero=document.getElementById('s-hero');hero.parentNode.insertBefore(sec,hero.nextSibling);
  VIL=sec;vsc=sec.querySelector('svg.vsc');}
 function vcaps(){if(!VIL)return;var l=(window.__L||document.documentElement.lang||'en').slice(0,2)==='hi'?'hi':'en';try{l=document.body.classList.contains('hi')?'hi':'en'}catch(e){}
  VIL.querySelectorAll('.vcp b').forEach(function(b,i){b.textContent=CAP[l][i]});VIL.querySelector('.vhint').textContent=HINT[l]}
-function vmeasure(){vw=innerWidth;vh=VIL.querySelector('.vst').clientHeight||innerHeight}
+function vmeasure(){if(!VIL)return;vw=innerWidth;vh=VIL.querySelector('.vst').clientHeight||innerHeight}
 function vdraw(){rafV=0;if(!VIL)return;var r=VIL.getBoundingClientRect(),total=VIL.offsetHeight-vh;if(total<=0)total=1;
  var p=Math.min(1,Math.max(0,-r.top/total));P=p;var sc=(vh*.7)/H,vis=vw/sc,span=Math.max(0,W-vis);
  vsc.style.transform='translate3d(0,0,0)';
@@ -1792,7 +1802,7 @@ function vdraw(){rafV=0;if(!VIL)return;var r=VIL.getBoundingClientRect(),total=V
  var caps=VIL.querySelectorAll('.vcp'),a=Math.min(3,Math.floor(p*4));caps.forEach(function(c,i){c.classList.toggle('on',i===a&&p>0.005&&p<0.995||(i===3&&p>=0.995))});}
 function vreq(){if(!rafV)rafV=requestAnimationFrame(vdraw)}
 /* ---------- tab bar ---------- */
-var TABS=[['s-hero','home','M3 11l9-8 9 8v10h-6v-6H9v6H3z',{en:'Home',hi:'आरंभ'}],['s-vil','vil','M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6',{en:'Village',hi:'गाँव'}],['s-dt','dt','M5 5h14v15H5zM5 10h14M9 3v4M15 3v4',{en:'Date',hi:'तिथि'}],['days','ev','M12 3l2.6 6 6.4.6-4.8 4.3 1.4 6.4L12 17l-5.6 3.3L7.8 14 3 9.6 9.4 9z',{en:'Events',hi:'उत्सव'}],['s-vn','vn','M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 12a2.5 2.5 0 110-5 2.5 2.5 0 010 5z',{en:'Venue',hi:'स्थान'}]];
+var TABS=[['s-hero','home','M3 11l9-8 9 8v10h-6v-6H9v6H3z',{en:'Home',hi:'आरंभ'}],['s-dt','dt','M5 5h14v15H5zM5 10h14M9 3v4M15 3v4',{en:'Date',hi:'तिथि'}],['days','ev','M12 3l2.6 6 6.4.6-4.8 4.3 1.4 6.4L12 17l-5.6 3.3L7.8 14 3 9.6 9.4 9z',{en:'Events',hi:'उत्सव'}],['s-vn','vn','M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 12a2.5 2.5 0 110-5 2.5 2.5 0 010 5z',{en:'Venue',hi:'स्थान'}]];
 var tbar;
 function buildTbar(){if(tbar)return;tbar=document.createElement('nav');tbar.className='tbar';tbar.setAttribute('aria-label','Sections');
  TABS.forEach(function(t){var b=document.createElement('button');b.type='button';b.dataset.t=t[0];b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+t[2]+'"/></svg><span></span>';b.onclick=function(){var el=document.getElementById(t[0]);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};tbar.appendChild(b)});
@@ -1824,6 +1834,6 @@ if(location.hash==='#maker')showHost();
 try{if(window.claude&&claude.use){claude.use('user').then(function(u){if(u&&u.isOwner){Promise.resolve(u.isOwner()).then(function(o){if(o)showHost()})}}).catch(function(){})}}catch(e){}
 })();
 </script>
-<!-- Design inspiration (MIT): dewanakl/undangan (tab bar), karunkumarjha/wedding-card-template (event palettes), heejin-hwang/mobile-wedding-invitation (restraint). All artwork and code here is original. -->
+<!-- Design inspiration (MIT): dewanakl/undangan (tab bar), karunkumarjha/wedding-card-template, heejin-hwang/mobile-wedding-invitation. Artwork and code here are original. -->
 </body>
 </html>
