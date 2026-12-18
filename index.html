@@ -725,6 +725,13 @@ body.hi .dtabs button{font:600 13px 'Noto Serif Devanagari',serif;letter-spacing
 .pgnx{display:flex;justify-content:center;padding:44px 20px 132px;background:#FFF8EA}
 .pgnx button{border:1px solid #B8862B;background:#FFF8EA;color:#7A1230;padding:15px 28px;border-radius:999px;font:600 14px 'Lora',serif;letter-spacing:.05em;cursor:pointer;box-shadow:0 10px 26px rgba(62,9,24,.1)}
 body.hi .pgnx button{font:600 15px 'Noto Serif Devanagari',serif}
+
+/* ===== full-screen on laptops/desktops: same design, scaled to the screen ===== */
+@media (min-width:900px){
+ .col{max-width:none!important;margin:0!important;zoom:var(--dz,1)}
+ body{background:var(--iv)}
+ .tbar{width:min(460px,60vw)}
+}
 </style>
 </head>
 <body class="lock">
@@ -1371,6 +1378,9 @@ var p0=(new URLSearchParams(location.search)).get('p');if(p0&&ORDER.indexOf(p0)>
 try{history.scrollRestoration='manual'}catch(e){}
 })();
 
+
+(function(){var R=document.documentElement;function z(){var w=innerWidth,v=w>=900?Math.max(1,w/720):1;R.style.setProperty('--dz',v.toFixed(3));window.__dz=v}
+z();var q;addEventListener('resize',function(){clearTimeout(q);q=setTimeout(function(){z();try{window._scRefresh&&window._scRefresh()}catch(e){}},120)})})();
 var ph=parseHash(),l0=window.__L||'en';if(ph.l)l0=ph.l;else{try{var sv=localStorage.getItem('inv-l');if(sv)l0=sv;else if(!window.__L&&/^hi/i.test(navigator.language||''))l0='hi'}catch(e){}}
 if(ph.g){GS=ph.g;G=nice(ph.g)}
 L=l0==='hi'?'hi':'en';
