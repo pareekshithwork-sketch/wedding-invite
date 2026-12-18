@@ -1021,6 +1021,44 @@ body[data-page="events"] #liveb{margin-top:6px}
 }
 
 @media (min-width:900px){.tdays{max-width:none!important;width:100%!important;height:150px!important;object-fit:cover;object-position:top center;margin:0!important}}
+
+/* ===== v37: royal red-gold drapes for the hashtag curtain ===== */
+.tgx{max-width:460px}
+.tgs{height:312px;border:2px solid #D9A93A;border-radius:170px 170px 18px 18px;background:radial-gradient(ellipse at 50% 64%,rgba(255,206,110,.42),rgba(62,9,24,0) 64%),linear-gradient(180deg,#2a0510,#12030a);box-shadow:0 0 0 5px rgba(217,169,58,.18),0 0 0 7px rgba(122,18,48,.55),0 26px 54px rgba(0,0,0,.55),inset 0 0 46px rgba(0,0,0,.55)}
+.tgy{position:absolute;left:50%;top:78%;width:190%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,214,120,.16) 0 4deg,transparent 4deg 14deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 52%);mask:radial-gradient(circle,#000 0,transparent 52%);opacity:0;transition:opacity 1.6s ease 1s}
+.tgs.open .tgy{opacity:1;animation:tgy 38s linear infinite}
+@keyframes tgy{to{rotate:360deg}}
+.tgf{position:absolute;left:50%;top:9px;translate:-50% 0;z-index:6;width:26px;height:26px;pointer-events:none;background:radial-gradient(circle at 50% 50%,#FFE7A8 0 3px,#D9A93A 3.5px 5px,transparent 5.5px),conic-gradient(from 45deg,#D9A93A 0 12%,transparent 12% 25%,#D9A93A 25% 37%,transparent 37% 50%,#D9A93A 50% 62%,transparent 62% 75%,#D9A93A 75% 87%,transparent 87%);-webkit-mask:radial-gradient(circle,#000 0 12px,transparent 13px);mask:radial-gradient(circle,#000 0 12px,transparent 13px);opacity:.95}
+.tgc{width:51.5%;transform-origin:left center;transition:transform 2.1s cubic-bezier(.62,0,.22,1);background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 74%,rgba(0,0,0,.35) 100%),repeating-linear-gradient(90deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.1) 5px,rgba(255,110,140,.2) 12px,rgba(0,0,0,.08) 19px,rgba(0,0,0,.42) 26px),linear-gradient(90deg,#8e1636,#a31e42 50%,#7a1230)}
+.tgc.r{transform-origin:right center}
+.tgc::after{inset:auto 0 0 0;height:30px;background:linear-gradient(180deg,#F7D774 0,#C8962E 5px,#8a5d12 7px,transparent 8px),repeating-linear-gradient(90deg,#F2C75C 0 2px,rgba(0,0,0,0) 2px 5px) 0 8px/100% 22px no-repeat;-webkit-mask:linear-gradient(180deg,#000 0,#000 40%,rgba(0,0,0,.2) 100%);mask:linear-gradient(180deg,#000 0,#000 40%,rgba(0,0,0,.2) 100%)}
+.tgc.l{border-right:3px solid #E8B94A;box-shadow:6px 0 18px rgba(0,0,0,.5)}.tgc.r{border-left:3px solid #E8B94A;box-shadow:-6px 0 18px rgba(0,0,0,.5)}
+.tgs.open .tgc.l,.tgs.open .tgc.r{transform:scaleX(.17)}
+.tgt{position:absolute;top:50%;z-index:4;width:20px;height:104px;opacity:0;transition:opacity 1s ease 1.6s;pointer-events:none;background:linear-gradient(180deg,#F7D774,#B07A1F) 50% 0/30px 8px no-repeat,linear-gradient(#D9A93A,#D9A93A) 50% 8px/2px 24px no-repeat,radial-gradient(circle at 50% 38px,#FFE7A8 0 4px,#D9A93A 5px 8px,transparent 8.5px),repeating-linear-gradient(90deg,#E8B94A 0 2px,transparent 2px 4px) 50% 46px/16px 52px no-repeat;-webkit-mask:linear-gradient(180deg,#000 0,#000 60%,rgba(0,0,0,.4) 100%);mask:linear-gradient(180deg,#000 0,#000 60%,rgba(0,0,0,.4) 100%)}
+.tgt.l{left:5.5%}.tgt.r{right:5.5%}
+.tgs.open .tgt{opacity:1}
+.tgm i{width:68px;height:68px;box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 3px rgba(255,231,168,.35),inset 0 -4px 8px rgba(120,70,10,.45)}
+.tgr .t1{text-shadow:0 0 26px rgba(242,183,5,.7),0 0 60px rgba(242,183,5,.25),0 2px 0 rgba(0,0,0,.3)}
+@media (min-width:900px){.tgx{max-width:520px}.tgs{height:340px}}
+@media (prefers-reduced-motion:reduce){.tgc,.tgy,.tgt{transition:none!important;animation:none!important}}
+
+/* ===== v37 polish ===== */
+.wins img{-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 84%,transparent 100%)}
+@media (min-width:900px){
+ .hero .toran{height:190px!important;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 58%,transparent 100%)}
+ #s-hero{padding-top:236px!important}
+ .gnh .gnp{height:100px!important}
+ #s-hero .gnw{margin-bottom:0}
+}
+@media (hover:hover) and (pointer:fine){
+ .ev .arw{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+ .ev:hover .arw{transform:translateY(-6px)}
+ .tbar button,.topnav button,.pgnx button,.cpb,.dtabs button{transition:background .3s,color .3s,transform .3s,box-shadow .3s}
+ .pgnx button:hover,.dtabs button:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(62,9,24,.18)}
+ .cpb:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(217,169,58,.45)}
+}
+.vcard,.cp,.mcal{box-shadow:0 14px 40px rgba(62,9,24,.14),0 0 0 1px rgba(184,134,43,.28)}
+html{-webkit-text-size-adjust:100%}
 </style>
 </head>
 <body class="lock">
@@ -1096,7 +1134,7 @@ body[data-page="events"] #liveb{margin-top:6px}
       <div class="tk" id="tgk"></div>
       <div class="tgs" id="tgs" role="button" tabindex="0" aria-label="Hashtag">
         <div class="tgr"><div class="t1" id="tg1"></div><div class="t2" id="tg2"></div></div>
-        <div class="tgc l"></div><div class="tgc r"></div>
+        <div class="tgy"></div><div class="tgc l"></div><div class="tgc r"></div><i class="tgt l"></i><i class="tgt r"></i><i class="tgf"></i>
         <div class="tgm"><i>✦</i><b id="tgo"></b></div>
       </div>
       <p class="tgn" id="tgn"></p>
@@ -1365,7 +1403,7 @@ function renderMcal(){var h=L==='hi',wd=h?['र','सो','मं','बु','ग
   for(var i=1;i<=28;i++){var c='mcd'+((i>=26&&i<=28)?' mce':'')+(i===28?' mc28':'');o+='<div class="'+c+'">'+(i===28?'<svg class="mhrt" viewBox="0 0 46 42" aria-hidden="true"><path d="M23 37 C6 25 3 15 8 9 C13 3 21 6 23 13 C25 6 33 3 38 9 C43 15 40 25 23 37 Z"/></svg>':'')+i+'</div>'}
   o+='</div><div class="mcc">'+(h?'रविवार, 28 फरवरी 2027':'Sunday, 28 February 2027')+'</div>';$('#mcal').innerHTML='<i class="msl" aria-hidden="true">\u2726</i>'+o}
 /* Add to calendar for one event */
-function evCal(x,r){var dn=(x.dt.match(/\d+/)||['26'])[0],ds=('0'+dn).slice(-2),m=(r[3]||'').match(/(\d{1,2}):(\d{2})\s*([AP]M)/i),T0,T1,nm=(L==='hi'?'परीक्षित और विरांशी – ':'Pareekshith & Viranshi – ')+r[1],loc=x.v;
+function evCal(x,r){var dn=(x.dt.match(/\d+/)||['26'])[0],ds=('0'+dn).slice(-2),m=(r[3]||'').match(/(\d{1,2}):(\d{2})\s*([AP]M)/i),T0,T1,nm=(L==='hi'?'परीक्षित और विरांशी – ':'Pareekshith & Viranshi – ')+r[1],loc=x.v;if(dn==='28'&&m){var h0=+m[1]%12+(/p/i.test(m[3])?12:0);loc=(h0<8||h0>=18)?(L==='hi'?'जैन धर्मशाला गली, पिंडवाड़ा, ज़िला सिरोही, राजस्थान':'Jain Dharmshala Gali, Pindwara, Dist. Sirohi, Rajasthan'):D[L].v2}
   if(m){var hh=+m[1]%12+(/p/i.test(m[3])?12:0),mm=m[2],e=hh*60+(+mm)+60,m2=(r[3]||'').match(/[–-]\s*(\d{1,2}):(\d{2})\s*([AP]M)/i);if(m2)e=(+m2[1]%12+(/p/i.test(m2[3])?12:0))*60+(+m2[2]);T0='2027-02-'+ds;var a='2027'+'02'+ds+'T'+('0'+hh).slice(-2)+mm+'00',b='2027'+'02'+ds+'T'+('0'+Math.min(23,Math.floor(e/60))).slice(-2)+('0'+(e%60)).slice(-2)+'00';return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(nm)+'&dates='+a+'/'+b+'&ctz=Asia%2FKolkata&details='+encodeURIComponent(BASE)+'&location='+encodeURIComponent(loc)}
   var nx=('0'+(+dn+1)).slice(-2);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(nm)+'&dates=202702'+ds+'/202702'+nx+'&details='+encodeURIComponent(BASE)+'&location='+encodeURIComponent(loc)}
 
