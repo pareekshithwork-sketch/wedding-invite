@@ -702,6 +702,29 @@ body.hi .hero .il.il2{font-size:max(13px,min(calc((100vw - 70px)/18),18px))}
 @media (max-height:780px){.hero .il{font-size:min(calc((100vw - 70px)/17.5),19px)}.hero .il.il2{font-size:max(12.5px,min(calc((100vw - 70px)/23),14px))}body.hi .hero .il{font-size:max(15px,min(calc((100vw - 70px)/14),22px))}body.hi .hero .il.il2{font-size:max(13px,min(calc((100vw - 70px)/18),16px))}}
 .hd{color:#0F7B6C;font-weight:700}
 #gate .gd::after{top:calc(62*var(--k));bottom:calc(26*var(--k))}
+
+/* ===== multi-page website layer (on the earlier design) ===== */
+:root{--g35:#B8862B}
+.dsx{color:#0E7C7B;font-weight:700;white-space:nowrap}
+.fab{display:none!important}
+.pgoff,.dayoff{display:none!important}
+@keyframes pgin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#col.pgin>*:not(.pgoff){animation:pgin .6s cubic-bezier(.2,.8,.2,1) both}
+.tdays{max-width:100%}
+.tbar{position:fixed;z-index:120;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(calc(100vw - 20px),430px);display:flex;justify-content:space-between;padding:6px 8px;border-radius:22px;background:rgba(255,248,234,.92);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 0 0 1px rgba(184,134,43,.4),0 10px 30px rgba(62,9,24,.22);transition:transform .7s cubic-bezier(.2,1,.3,1)}
+body.go .tbar{transform:translate(-50%,0)}
+.tbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border:0;background:none;color:#8A5A3A;font:600 10.5px 'Lora',serif;letter-spacing:.04em;border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:44px}
+body.hi .tbar button{font:600 11.5px 'Noto Serif Devanagari',serif}
+.tbar button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tbar button.on{color:#7A1230;background:rgba(184,134,43,.18)}
+.dtabs{display:flex;justify-content:center;gap:10px;padding:26px 16px 6px;flex-wrap:wrap}
+.dtabs button{display:flex;flex-direction:column;align-items:center;min-width:92px;padding:10px 18px;border-radius:18px;border:1px solid rgba(184,134,43,.55);background:#FFF8EA;color:#7A1230;cursor:pointer;font:600 12px 'Lora',serif;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s,transform .3s}
+.dtabs button b{font:500 34px/1 'Cormorant Garamond',serif;letter-spacing:0}
+body.hi .dtabs button{font:600 13px 'Noto Serif Devanagari',serif;letter-spacing:0;text-transform:none}
+.dtabs button.on{background:#7A1230;color:#FFE7A8;border-color:#7A1230;transform:translateY(-2px)}
+.pgnx{display:flex;justify-content:center;padding:44px 20px 132px;background:#FFF8EA}
+.pgnx button{border:1px solid #B8862B;background:#FFF8EA;color:#7A1230;padding:15px 28px;border-radius:999px;font:600 14px 'Lora',serif;letter-spacing:.05em;cursor:pointer;box-shadow:0 10px 26px rgba(62,9,24,.1)}
+body.hi .pgnx button{font:600 15px 'Noto Serif Devanagari',serif}
 </style>
 </head>
 <body class="lock">
@@ -936,8 +959,8 @@ hi:{
   {d:'रविवार',s:'',dt:'28 फरवरी 2027 · ब्याव',c:'#D9730A',bg:'ev6c',v:'जोन: पिंडवाड़ा से कैलाशनगर (मु. लास), जावाल के पास, ज़िला सिरोही, राजस्थान',r:[['p_jrw','जोन रवाणगी','(बारात प्रस्थान)','सवेरे 6:30 AM','भोर होते ही शाही पोशाक में दूल्हा भव्य जोन (बारात) के साथ पिंडवाड़ा से दुल्हन के घर कैलाशनगर (मु. लास, जावाल के पास) के लिए रवाना होता है। यह विदाई देखने लायक़ है, इसलिए सवेरे सपरिवार पधारिए।'],['p_jpd','जोन पधारणी','(बारात आगमन)','सवेरे 8:30 AM','जोन कैलाशनगर (मु. लास, जावाल के पास) पहुँचती है, जहाँ वधू पक्ष दूल्हे और हर अतिथि का आरती, तिलक और पारंपरिक रीति से स्वागत करता है। दो परिवारों का यह स्नेहभरा मिलन आपकी उपस्थिति से और सुंदर होगा।'],['p_hat','हथलेवा','(हस्तमिलाप)','सवेरे 11:15 AM','ब्याव का सबसे पावन क्षण: जयमाला, हथलेवा (हस्तमिलाप) और पवित्र अग्नि के फेरे, दोनों परिवारों की साक्षी में। इस शुभ घड़ी में उपस्थित होकर नवदंपती को उनकी नई यात्रा के लिए आशीर्वाद दीजिए।'],['p_var','वर-वधू पधारणी','(नवदंपती स्वागत)','साँझ 6:30 PM','नवदंपती पिंडवाड़ा पहुँचते हैं और आरती व तिलक के साथ घर में उनका स्वागत होता है, बुजुर्गों के आशीर्वाद सहित। थोड़ा और रुककर नए घर की देहरी पर उन्हें आशीर्वाद दीजिए।']]}]
 }};
 /* extra strings for this layout */
-var T={en:{bK:'Learn a little Marwari',bT:'Marwari Bol',bN:'Tap a word to see what it means. You will hear all of these during the celebrations.',bTap:'tap',open:'Touch the golden seal to enter',dateL:'26 – 28 FEBRUARY 2027',placeL:'Pindwara & Las at Kailash Nagar, near Jawal · <span class="hd">Dist. Sirohi</span>, Rajasthan',cplK:'The couple',scr:'or tap to reveal the date',leafT:'✦ SCRATCH HERE ✦',leafS:'use your finger',byav:'Byav Utsav',ccap:'Tap the photo to play',fCal:'Add to calendar',fSh:'Share',hello:'Padharo Mhare Des',wedInv:'A Wedding Invitation',more:'Tap to know more',mean:'Why it matters',wear:'What to wear',tapH:'Tap the peacocks',syK:'A story begins',sy1:'Between the hills of Pindwara and the quiet fields of Las at Kailash Nagar, two families have been waiting for the last Sunday of February.',sy2:'On that day, the thunder of the dhol will carry a groom, and the dreams of two families, from one home to the other.',syA:'Pindwara',syB:'Las at Kailash Nagar',sy3:'Come and be part of this journey. Our home is ready, but the celebration will feel incomplete without you.'},
-hi:{bK:'थोड़ी मारवाड़ी सीखिए',bT:'मारवाड़ी बोल',bN:'किसी शब्द को छूकर उसका अर्थ जानिए। उत्सव में ये शब्द आपको बार-बार सुनाई देंगे।',bTap:'छुएँ',open:'द्वार खोलने के लिए सुनहरे ॐ को छूइए',dateL:'26 – 28 फरवरी 2027',placeL:'पिंडवाड़ा एवं कैलाशनगर (मु. लास), जावाल के पास · <span class="hd">ज़िला सिरोही</span>, राजस्थान',cplK:'वर-वधू',scr:'या दबाकर तारीख़ देखें',leafT:'✦ यहाँ स्क्रैच करें ✦',leafS:'उँगली से रगड़ें',byav:'ब्याव उत्सव',ccap:'चलाने के लिए फ़ोटो दबाएँ',fCal:'कैलेंडर में जोड़ें',fSh:'साझा करें',hello:'पधारो म्हारे देस',wedInv:'विवाह निमंत्रण',more:'और जानने के लिए दबाएँ',mean:'इसका महत्व',wear:'क्या पहनें',tapH:'मोर को दबाकर देखिए',syK:'एक कहानी शुरू होती है',sy1:'पिंडवाड़ा की पहाड़ियों और कैलाशनगर (मु. लास) के शांत खेतों के बीच दो परिवार फरवरी के आख़िरी रविवार की राह देख रहे हैं।',sy2:'उस दिन ढोल की गूँज दूल्हे को और दो परिवारों के सपनों को एक घर से दूसरे घर तक ले जाएगी।',syA:'पिंडवाड़ा',syB:'कैलाशनगर, लास',sy3:'आइए, इस यात्रा का हिस्सा बनिए। हमारा घर सजकर तैयार है, पर आपके बिना उत्सव अधूरा लगेगा।'}};
+var T={en:{bK:'Learn a little Marwari',bT:'Marwari Bol',bN:'Tap a word to see what it means. You will hear all of these during the celebrations.',bTap:'tap',open:'Touch the golden seal to enter',dateL:'26 – 28 FEBRUARY 2027',placeL:'Pindwara & Las at Kailash Nagar, near Jawal · <span class="dsx">Dist. Sirohi</span>, Rajasthan',cplK:'The couple',scr:'or tap to reveal the date',leafT:'✦ SCRATCH HERE ✦',leafS:'use your finger',byav:'Byav Utsav',ccap:'Tap the photo to play',fCal:'Add to calendar',fSh:'Share',hello:'Padharo Mhare Des',wedInv:'A Wedding Invitation',more:'Tap to know more',mean:'Why it matters',wear:'What to wear',tapH:'Tap the peacocks',syK:'A story begins',sy1:'Between the hills of Pindwara and the quiet fields of Las at Kailash Nagar, two families have been waiting for the last Sunday of February.',sy2:'On that day, the thunder of the dhol will carry a groom, and the dreams of two families, from one home to the other.',syA:'Pindwara',syB:'Las at Kailash Nagar',sy3:'Come and be part of this journey. Our home is ready, but the celebration will feel incomplete without you.'},
+hi:{bK:'थोड़ी मारवाड़ी सीखिए',bT:'मारवाड़ी बोल',bN:'किसी शब्द को छूकर उसका अर्थ जानिए। उत्सव में ये शब्द आपको बार-बार सुनाई देंगे।',bTap:'छुएँ',open:'द्वार खोलने के लिए सुनहरे ॐ को छूइए',dateL:'26 – 28 फरवरी 2027',placeL:'पिंडवाड़ा एवं कैलाशनगर (मु. लास), जावाल के पास · <span class="dsx">ज़िला सिरोही</span>, राजस्थान',cplK:'वर-वधू',scr:'या दबाकर तारीख़ देखें',leafT:'✦ यहाँ स्क्रैच करें ✦',leafS:'उँगली से रगड़ें',byav:'ब्याव उत्सव',ccap:'चलाने के लिए फ़ोटो दबाएँ',fCal:'कैलेंडर में जोड़ें',fSh:'साझा करें',hello:'पधारो म्हारे देस',wedInv:'विवाह निमंत्रण',more:'और जानने के लिए दबाएँ',mean:'इसका महत्व',wear:'क्या पहनें',tapH:'मोर को दबाकर देखिए',syK:'एक कहानी शुरू होती है',sy1:'पिंडवाड़ा की पहाड़ियों और कैलाशनगर (मु. लास) के शांत खेतों के बीच दो परिवार फरवरी के आख़िरी रविवार की राह देख रहे हैं।',sy2:'उस दिन ढोल की गूँज दूल्हे को और दो परिवारों के सपनों को एक घर से दूसरे घर तक ले जाएगी।',syA:'पिंडवाड़ा',syB:'कैलाशनगर, लास',sy3:'आइए, इस यात्रा का हिस्सा बनिए। हमारा घर सजकर तैयार है, पर आपके बिना उत्सव अधूरा लगेगा।'}};
 
 var IR={"p_jpd": [960, 640], "p_gan": [720, 874], "p_sat": [960, 540], "p_pit": [960, 640], "p_gee": [960, 540], "p_may": [960, 640], "p_pri": [768, 512], "p_ban": [960, 540], "p_jrw": [960, 640], "p_hat": [720, 900], "p_var": [960, 640]};
 var IM={p_gan:'kal',p_sat:'diy',p_pit:'tha',p_gee:'dho',p_may:'tha',p_pri:'tha',p_ban:'dho',p_jrw:'dho',p_jpd:'diy',p_hat:'fla',p_var:'kal'};
@@ -1034,7 +1057,7 @@ function render(){
     h+='<div class="dbar"></div></section>'});
   $('#days').innerHTML=h;
   if(typeof leaf!=='undefined'&&leaf&&leaf._redraw)leaf._redraw();
-  renderV23();choreo();watch();if(opened)warm();window._fab&&window._fab();window._scRefresh&&setTimeout(window._scRefresh,300);
+  renderV23();choreo();watch();try{window.v36render&&window.v36render()}catch(e){}if(opened)warm();window._fab&&window._fab();window._scRefresh&&setTimeout(window._scRefresh,300);
 }
 
 /* countdown: Hathleva, Sunday 28 Feb 2027, 11:15 AM IST */
@@ -1309,6 +1332,45 @@ var TM={'Add at least one name':'कम से कम एक नाम जोड
 function toast(m){if(L==='hi'&&TM[m])m=TM[m];var e=$('#toast');e.textContent=m;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2200)}
 function setL(l,save){L=l;render();try{var cc=$('#col');cc.classList.remove('lsw');void cc.offsetWidth;cc.classList.add('lsw')}catch(e){}if(save){try{localStorage.setItem('inv-l',l)}catch(e){}try{history.replaceState(null,'',mkHash(l,GS))}catch(e){}}}
 $('#b-en').onclick=function(){setL('en',1)};$('#b-hi').onclick=function(){setL('hi',1)};
+
+/* ===================== multi-page website layer ===================== */
+(function(){
+var MAP={home:['s-hero','s-dt','s-card'],story:['s-story','s-cpl','s-fam','s-sm'],events:['days','liveb'],venue:['s-vn','s-tr','s-end']};
+var TABS=[['home','M3 11l9-8 9 8v10h-6v-6H9v6H3z',{en:'Home',hi:'आरंभ'}],['story','M12 21s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.6-7 10-7 10z',{en:'Story',hi:'कहानी'}],['events','M12 3l2.6 6 6.4.6-4.8 4.3 1.4 6.4L12 17l-5.6 3.3L7.8 14 3 9.6 9.4 9z',{en:'Events',hi:'उत्सव'}],['venue','M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 12a2.5 2.5 0 110-5 2.5 2.5 0 010 5z',{en:'Venue',hi:'स्थान'}]];
+var NXT={en:{home:'Next · Our story →',story:'Next · The celebrations →',events:'Next · Venue and travel →',venue:'Back to the start ↑'},hi:{home:'आगे · हमारी कहानी →',story:'आगे · उत्सव →',events:'आगे · स्थान व यात्रा →',venue:'वापस आरंभ पर ↑'}};
+var ORDER=['home','story','events','venue'];window.__cur='home';var DAY=0,tbar;
+function lang(){return document.body.classList.contains('hi')?'hi':'en'}
+function assign(){var col=document.getElementById('col');if(!col)return;var pg='home';
+ [].forEach.call(col.children,function(el){var id=el.id;if(id==='host'||el.classList.contains('pgnx')||el.classList.contains('dtabs'))return;
+  for(var k in MAP){if(MAP[k].indexOf(id)>-1)pg=k}
+  if(el.classList.contains('tdays'))pg='events';
+  el.setAttribute('data-pg',pg)})}
+function buildTbar(){if(!tbar||!tbar.isConnected){tbar=document.createElement('nav');tbar.className='tbar';tbar.setAttribute('aria-label','Pages');
+  TABS.forEach(function(t){var b=document.createElement('button');b.type='button';b.dataset.t=t[0];b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+t[1]+'"/></svg><span></span>';b.onclick=function(){window.__go(t[0])};tbar.appendChild(b)});document.body.appendChild(tbar)}
+ tbar.querySelectorAll('button').forEach(function(b,i){b.querySelector('span').textContent=TABS[i][2][lang()]})}
+function apply(){var col=document.getElementById('col');if(!col)return;var c=window.__cur;
+ [].forEach.call(col.querySelectorAll(':scope>[data-pg]'),function(el){el.classList.toggle('pgoff',el.getAttribute('data-pg')!==c)});
+ document.body.setAttribute('data-page',c);
+ document.querySelectorAll('#days>.day').forEach(function(d,i){d.classList.toggle('dayoff',i!==DAY)});
+ document.querySelectorAll('.dtabs button').forEach(function(b,i){b.classList.toggle('on',i===DAY)});
+ if(tbar)tbar.querySelectorAll('button').forEach(function(b){var on=b.dataset.t===c;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+function buildDayTabs(){var days=document.getElementById('days');if(!days)return;var old=document.querySelector('.dtabs');if(old)old.remove();
+ var ds=days.querySelectorAll(':scope>.day');if(!ds.length)return;var w=document.createElement('div');w.className='dtabs';w.setAttribute('data-pg','events');w.setAttribute('role','tablist');
+ ds.forEach(function(d,i){var dn=(d.querySelector('.dn')||{}).textContent||'',mo=(((d.querySelector('.dt span')||{}).textContent)||'').split(' ')[0];var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML='<b>'+dn+'</b><span>'+mo+'</span>';b.onclick=function(){DAY=i;apply();var t=document.querySelector('.dtabs');if(t){var y=t.getBoundingClientRect().top+scrollY-60;scrollTo({top:Math.max(0,y),behavior:'smooth'})}};w.appendChild(b)});
+ days.parentNode.insertBefore(w,days)}
+function buildNext(){document.querySelectorAll('.pgnx').forEach(function(x){x.remove()});
+ ORDER.forEach(function(p,i){var els=document.querySelectorAll('#col>[data-pg="'+p+'"]:not(.pgnx):not(.dtabs)');if(!els.length)return;var last=els[els.length-1];var d=document.createElement('div');d.className='pgnx';d.setAttribute('data-pg',p);var b=document.createElement('button');b.type='button';b.textContent=NXT[lang()][p];b.onclick=function(){window.__go(ORDER[(i+1)%4])};d.appendChild(b);last.parentNode.insertBefore(d,last.nextSibling)})}
+function refresh(){try{var lf=document.getElementById('leaf');if(lf&&lf._redraw)lf._redraw()}catch(e){}try{window._scRefresh&&window._scRefresh()}catch(e){}window.dispatchEvent(new Event('resize'))}
+function go(p,push){if(ORDER.indexOf(p)<0)p='home';var ch=p!==window.__cur;window.__cur=p;apply();
+ if(push!==false&&ch){try{var u=new URL(location.href);if(p==='home')u.searchParams.delete('p');else u.searchParams.set('p',p);history.pushState({p:p},'',u.pathname+u.search+u.hash)}catch(e){}}
+ if(ch){window.scrollTo(0,0);var c=document.getElementById('col');c.classList.remove('pgin');void c.offsetWidth;c.classList.add('pgin');setTimeout(refresh,60);setTimeout(refresh,700)}}
+window.__go=go;
+window.v36render=function(){assign();buildTbar();buildDayTabs();buildNext();apply()};
+addEventListener('popstate',function(){go((new URLSearchParams(location.search)).get('p')||'home',false)});
+var p0=(new URLSearchParams(location.search)).get('p');if(p0&&ORDER.indexOf(p0)>-1)window.__cur=p0;
+try{history.scrollRestoration='manual'}catch(e){}
+})();
+
 var ph=parseHash(),l0=window.__L||'en';if(ph.l)l0=ph.l;else{try{var sv=localStorage.getItem('inv-l');if(sv)l0=sv;else if(!window.__L&&/^hi/i.test(navigator.language||''))l0='hi'}catch(e){}}
 if(ph.g){GS=ph.g;G=nice(ph.g)}
 L=l0==='hi'?'hi':'en';
