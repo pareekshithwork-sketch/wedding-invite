@@ -1956,6 +1956,64 @@ var p0=(new URLSearchParams(location.search)).get('p');if(p0&&ORDER.indexOf(p0)>
 
 (function(){var R=document.documentElement;function z(){var w=innerWidth,v=w>=1200?w/1200:1;R.style.setProperty('--dz',v.toFixed(3))}
 z();var q;addEventListener('resize',function(){clearTimeout(q);q=setTimeout(function(){z();try{window._scRefresh&&window._scRefresh()}catch(e){}},120)})})();
+/* privacy-friendly visit counter (PostHog EU, no cookies, no guest names) */
+(function(){
+var K='phc_oabjAH3bSsNiDdPLknxK3NXrysBE9TBBKYaUjTXw2VLw',U='https://eu.i.posthog.com/i/v0/e/';
+try{var q=new URLSearchParams(location.search);
+ if(q.get('notrack')==='1')localStorage.setItem('inv-nt','1');
+ if(q.get('notrack')==='0')localStorage.removeItem('inv-nt');
+ if(localStorage.getItem('inv-nt')==='1')return;
+ if(/^(localhost|127\.|\[::1\])/.test(location.hostname)&&q.get('phtest')!=='1')return;
+ if(navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
+ if(/bot|crawl|spider|headless|preview/i.test(navigator.userAgent||''))return}catch(e){}
+function u7(){var a=new Uint8Array(16),i;try{crypto.getRandomValues(a)}catch(e){for(i=0;i<16;i++)a[i]=Math.random()*256|0}
+ var t=Date.now();for(i=5;i>=0;i--){a[i]=t%256;t=Math.floor(t/256)}
+ a[6]=(a[6]&15)|112;a[8]=(a[8]&63)|128;var s='';for(i=0;i<16;i++)s+=('0'+a[i].toString(16)).slice(-2);
+ return s.slice(0,8)+'-'+s.slice(8,12)+'-'+s.slice(12,16)+'-'+s.slice(16,20)+'-'+s.slice(20)}
+var did;try{did=localStorage.getItem('inv-did');if(!did){did=u7();localStorage.setItem('inv-did',did)}}catch(e){did=u7()}
+var sid,sT=0;
+function ses(){var n=Date.now();try{var r=JSON.parse(sessionStorage.getItem('inv-s')||'null');if(r&&n-r[1]<18e5){sid=r[0]}else{sid=u7()}sessionStorage.setItem('inv-s',JSON.stringify([sid,n]))}catch(e){if(!sid||n-sT>18e5)sid=u7();sT=n}return sid}
+var ua=navigator.userAgent||'',BR=/Edg\//.test(ua)?'Edge':/OPR\//.test(ua)?'Opera':/SamsungBrowser/.test(ua)?'Samsung Internet':/Firefox|FxiOS/.test(ua)?'Firefox':/Chrome|CriOS/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'Other',
+ OS=/iPhone|iPad|iPod/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Mac OS X/.test(ua)?'Mac OS X':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'Other',
+ DV=/iPad|Tablet/.test(ua)?'Tablet':/Mobi|iPhone|Android/.test(ua)?'Mobile':'Desktop';
+var ref=document.referrer||'',rd='$direct';try{if(ref)rd=new URL(ref).hostname}catch(e){}
+function lg(){try{return typeof L!=='undefined'?L:''}catch(e){return''}}
+function send(ev,p){try{
+ var pr={$lib:'wedding-invite',$current_url:location.origin+location.pathname+location.search,$host:location.host,$pathname:location.pathname,$referrer:ref||'$direct',$referring_domain:rd,
+  $browser:BR,$os:OS,$device_type:DV,$screen_width:screen.width,$screen_height:screen.height,$viewport_width:innerWidth,$viewport_height:innerHeight,$session_id:ses(),
+  page:window.__cur||'home',lang:lg()};
+ if(p)for(var k in p)pr[k]=p[k];
+ var b=JSON.stringify({api_key:K,event:ev,distinct_id:did,timestamp:new Date().toISOString(),properties:pr});
+ if(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'})))return;
+ fetch(U,{method:'POST',body:b,keepalive:true,mode:'no-cors',headers:{'Content-Type':'text/plain'}})}catch(e){}}
+window.__track=send;
+var last=null,t0=Date.now();
+function pv(){var c=window.__cur||'home';if(c===last)return;if(last!==null)leave();last=c;t0=Date.now();send('$pageview')}
+function leave(){if(last===null)return;send('$pageleave',{$prev_pageview_duration:Math.round((Date.now()-t0)/1000),page:last})}
+if(document.readyState==='complete')setTimeout(pv,600);else addEventListener('load',function(){setTimeout(pv,600)});
+var ops=history.pushState;history.pushState=function(){var r=ops.apply(this,arguments);setTimeout(pv,50);return r};
+addEventListener('popstate',function(){setTimeout(pv,50)});
+var lv=0;addEventListener('pagehide',function(){if(!lv){lv=1;leave()}});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){if(!lv){lv=1;leave()}}else{lv=0;t0=Date.now()}});
+var opened=0;
+document.addEventListener('click',function(e){try{var t=e.target;if(!t||!t.closest)return;var a;
+ if(t.closest('#seal,#gate')&&!t.closest('.ctl')){if(!opened){opened=1;send('invite_opened')}return}
+ if(a=t.closest('#b-en,#b-hi')){send('language_changed',{to:a.id==='b-hi'?'hi':'en'});return}
+ if(t.closest('#mus')){send('music_toggle');return}
+ if(a=t.closest('.evc')){var ev=a.closest('.ev');send('calendar_add_event',{event:ev?ev.getAttribute('data-ev'):''});return}
+ if(t.closest('#calb,#fCal')){send('calendar_add_all');return}
+ if(t.closest('#shWA,#shWA2,#fSh')){send('share_whatsapp',{from:(t.closest('#fSh')?'floating':'section')});return}
+ if(a=t.closest('#mp1,#mp2')){send('directions_venue',{which:a.id});return}
+ if(t.closest('#trH')){send('travel_help_whatsapp');return}
+ if(a=t.closest('.trc .tl a')){send('travel_link',{kind:a.classList.contains('pr')?'booking':'map'});return}
+ if(a=t.closest('#wa1,#wa2')){send('whatsapp_family',{which:a.id});return}
+ if(a=t.closest('.cpb')){send('hashtag_copy',{which:a.id});return}
+ if(a=t.closest('.dyb')){if(!a.classList.contains('lit'))send('diya_lit');return}
+ if(a=t.closest('.more')){var e2=a.closest('.ev');send('event_details_open',{event:e2?e2.getAttribute('data-ev'):''});return}
+ if(t.closest('#rep')){send('invite_replayed');return}
+ }catch(err){}},true);
+})();
+
 var ph=parseHash(),l0=window.__L||'en';if(ph.l)l0=ph.l;else{try{var sv=localStorage.getItem('inv-l');if(sv)l0=sv;else if(!window.__L&&/^hi/i.test(navigator.language||''))l0='hi'}catch(e){}}
 if(ph.g){GS=ph.g;G=nice(ph.g)}
 L=l0==='hi'?'hi':'en';
